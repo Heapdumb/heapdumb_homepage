@@ -1,102 +1,138 @@
 // Gemeinsam für alle Seiten: Sprache und Projekte
-const $=id=>document.getElementById(id);
+const $ = id => document.getElementById(id);
 
 // Deutsche Texte. Die englischen stehen direkt im HTML.
-const DE={
-navProjects:'Projekte',
-h1:'Hallo, wir sind Heapdumb.',intro:'Wir bauen Plugins für Minecraft-Server.',
-ask:'Fragen oder eine Idee?',askLink:'Komm auf den Discord',
-demoP:'So funktioniert PactSMP: Jeder Kill stiehlt einen zufälligen Pakt. Drei kannst du haben, und jeder bringt seinen Nachteil mit.',
-projectsH:'Projekte',projectsP:'Alles, woran wir arbeiten und was du schon benutzen kannst.',
-ideaH:'Dir fehlt ein Plugin?',ideaP:'Schreib uns auf Discord, was dein Server braucht. Vielleicht steht es bald hier.',
-demoH:'Besieg jemanden und schau, was du bekommst',
-mineH:'Deine Pakte',foeH:'Besiege einen Spieler',elseH:'Oder das hier',lava:'In die Leere fallen',again:'Neu starten',
-note:'Vereinfachte Demo. Im Spiel kannst du denselben Spieler nur alle 30 Minuten bestehlen.',
-joinH:'Welcher Pakt fehlt noch?',
-joinP:'Schreib uns deine Idee auf Discord: eine starke Kraft und ein fairer Nachteil. Dort suchen wir auch Leute zum Testen.',
-join1:'Zum Discord',
-foot:'Heapdumb. Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden.'
+const DE = {
+    navProjects: 'Projekte',
+    h1: 'Hallo, wir sind Heapdumb.',
+    intro: 'Wir bauen Plugins für Minecraft-Server.',
+    ask: 'Fragen oder eine Idee?',
+    askLink: 'Komm auf den Discord',
+    demoP: 'So funktioniert PactSMP: Jeder Kill stiehlt einen zufälligen Pakt. Drei kannst du haben, und jeder bringt seinen Nachteil mit.',
+    projectsH: 'Projekte',
+    projectsP: 'Alles, woran wir arbeiten und was du schon benutzen kannst.',
+    ideaH: 'Dir fehlt ein Plugin oder ein System?',
+    ideaP: 'Schreib uns auf Discord, was dein Server braucht. Vielleicht steht es bald hier.',
+    demoH: 'Besieg jemanden und schau, was du bekommst',
+    mineH: 'Deine Pakte',
+    foeH: 'Besiege einen Spieler',
+    elseH: 'Oder das hier',
+    lava: 'Ins Void fallen',
+    again: 'Neu starten',
+    note: 'Vereinfachte Demo. Im Spiel kannst du denselben Spieler nur alle 30 Minuten bestehlen.',
+    joinH: 'Welcher Pakt fehlt noch?',
+    joinP: 'Schreib uns deine Idee auf Discord: eine starke Kraft und ein fairer Nachteil. Dort suchen wir auch Leute zum Testen.',
+    join1: 'Zum Discord',
+    foot: 'Heapdumb. Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden.'
 };
-const STATUS={
-released:{de:'Fertig',en:'Released'},
-running:{de:'Läuft',en:'Running'},
-testing:{de:'Im Test',en:'In testing'},
-development:{de:'In Arbeit',en:'In development'},
-planned:{de:'Geplant',en:'Planned'},
-paused:{de:'Pausiert',en:'Paused'}};
+const STATUS = {
+    released: {de: 'Fertig', en: 'Released'},
+    running: {de: 'Läuft', en: 'Running'},
+    testing: {de: 'Im Test', en: 'In testing'},
+    development: {de: 'In Arbeit', en: 'In development'},
+    planned: {de: 'Geplant', en: 'Planned'},
+    paused: {de: 'Pausiert', en: 'Paused'}
+};
 
-let lang='en';
-const listeners=[];
-const onLanguage=run=>{listeners.push(run);run()};
-const translateTo=(text,l)=>typeof text==='string'?text:text?.[l]??text?.en??text?.de??'';
-const translate=text=>translateTo(text,lang);
+let lang = 'en';
+const listeners = [];
+const onLanguage = run => {
+    listeners.push(run);
+    run()
+};
+const translateTo = (text, l) => typeof text === 'string' ? text : text?.[l] ?? text?.en ?? text?.de ?? '';
+const translate = text => translateTo(text, lang);
 
 // ---------- Projekte aus projects.js ----------
-const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
-const slug=project=>translateTo(project.name,'en').toLowerCase().replace(/[^a-z0-9]+/g,'-');
-const mark=project=>make('span',translate(project.version)||translate(STATUS[project.status]??project.status),'mark '+project.status);
+const make = (tag, text, cls) => {
+    const e = document.createElement(tag);
+    if (text) e.textContent = text;
+    if (cls) e.className = cls;
+    return e
+};
+const slug = project => translateTo(project.name, 'en').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const mark = project => make('span', translate(project.version) || translate(STATUS[project.status] ?? project.status), 'mark ' + project.status);
 
 // Große weiße Karte. Auf der Projektseite mit Funktionen
-function bigCard(project,tag,label,withFeatures){
-  const card=make('article','','card'),about=make('div','','about');
-  card.id=slug(project);
-  if(label)about.append(make('span',label,'soft'));
-  about.append(make(tag,translate(project.name)),make('p',translate(project.text),'soft'));
-  if(withFeatures&&project.features?.length){
-    const list=make('ul');
-    list.append(...project.features.map(f=>make('li',translate(f))));
-    about.append(list);
-  }
-  if(project.links?.length){
-    const row=make('div','','row');
-    project.links.forEach((link,i)=>{const a=make('a',translate(link.text),i?'btn line':'btn');a.href=link.url;row.append(a)});
-    about.append(row);
-  }
-  const facts=make('dl');
-  const fact=(name,value)=>{const line=make('div'),dd=make('dd');dd.append(value);line.append(make('dt',name),dd);facts.append(line)};
-  fact(project.version?'Version':'Status',mark(project));
-  project.facts?.forEach(([name,value])=>fact(translate(name),translate(value)));
-  card.append(about,facts);
-  return card;
+function bigCard(project, tag, label, withFeatures) {
+    const card = make('article', '', 'card'), about = make('div', '', 'about');
+    card.id = slug(project);
+    if (label) about.append(make('span', label, 'soft'));
+    about.append(make(tag, translate(project.name)), make('p', translate(project.text), 'soft'));
+    if (withFeatures && project.features?.length) {
+        const list = make('ul');
+        list.append(...project.features.map(f => make('li', translate(f))));
+        about.append(list);
+    }
+    if (project.links?.length) {
+        const row = make('div', '', 'row');
+        project.links.forEach((link, i) => {
+            const a = make('a', translate(link.text), i ? 'btn line' : 'btn');
+            a.href = link.url;
+            row.append(a)
+        });
+        about.append(row);
+    }
+    const facts = make('dl');
+    const fact = (name, value) => {
+        const line = make('div'), dd = make('dd');
+        dd.append(value);
+        line.append(make('dt', name), dd);
+        facts.append(line)
+    };
+    fact(project.version ? 'Version' : 'Status', mark(project));
+    project.facts?.forEach(([name, value]) => fact(translate(name), translate(value)));
+    card.append(about, facts);
+    return card;
 }
-// Kleine Karte auf der Startseite, führt zur Projektseite
-function smallCard(project){
-  const card=make('a','','mini'),head=make('div');
-  card.href='projects.html#'+slug(project);
-  head.append(make('b',translate(project.name)),mark(project));
-  card.append(head,make('p',translate(project.text),'soft'));
-  return card;
-}
-const all=typeof PROJECTS==='undefined'?[]:PROJECTS;
-if(!all.length)console.error('Keine Projekte gefunden. Ist in js/projects.js ein Komma oder eine Klammer falsch?');
 
-if($('newest')&&all.length)onLanguage(()=>{
-  $('newest').replaceChildren(bigCard(all[0],'h2',lang==='de'?'Neuestes Projekt':'Newest project'));
-  $('more').replaceChildren(...all.slice(1,5).map(smallCard));
+// Kleine Karte auf der Startseite, führt zur Projektseite
+function smallCard(project) {
+    const card = make('a', '', 'mini'), head = make('div');
+    card.href = 'projects.html#' + slug(project);
+    head.append(make('b', translate(project.name)), mark(project));
+    card.append(head, make('p', translate(project.text), 'soft'));
+    return card;
+}
+
+const all = typeof PROJECTS === 'undefined' ? [] : PROJECTS;
+if (!all.length) console.error('Keine Projekte gefunden. Ist in js/projects.js ein Komma oder eine Klammer falsch?');
+
+if ($('newest') && all.length) onLanguage(() => {
+    $('newest').replaceChildren(bigCard(all[0], 'h2', lang === 'de' ? 'Neuestes Projekt' : 'Newest project'));
+    $('more').replaceChildren(...all.slice(1, 5).map(smallCard));
 });
-if($('projects'))onLanguage(()=>$('projects').replaceChildren(...all.map(p=>bigCard(p,'h2','',true))));
+if ($('projects')) onLanguage(() => $('projects').replaceChildren(...all.map(p => bigCard(p, 'h2', '', true))));
 
 // ---------- Sprache ----------
-const keyed=[...document.querySelectorAll('[data-k]')],EN={};
-for(const e of keyed)EN[e.dataset.k]=e.textContent;
+const keyed = [...document.querySelectorAll('[data-k]')], EN = {};
+for (const e of keyed) EN[e.dataset.k] = e.textContent;
 
-function setLang(l){
-  lang=l;
-  document.documentElement.lang=l;
-  const t=l==='de'?DE:EN;
-  for(const e of keyed)e.textContent=t[e.dataset.k]??EN[e.dataset.k];
-  $('lang').setAttribute('aria-checked',l==='en');
-  listeners.forEach(run=>run());
+function setLang(l) {
+    lang = l;
+    document.documentElement.lang = l;
+    const t = l === 'de' ? DE : EN;
+    for (const e of keyed) e.textContent = t[e.dataset.k] ?? EN[e.dataset.k];
+    $('lang').setAttribute('aria-checked', l === 'en');
+    listeners.forEach(run => run());
 }
-$('lang').onclick=()=>{
-  const l=lang==='de'?'en':'de';
-  setLang(l);
-  try{localStorage.setItem('lang',l)}catch{}
+
+$('lang').onclick = () => {
+    const l = lang === 'de' ? 'en' : 'de';
+    setLang(l);
+    try {
+        localStorage.setItem('lang', l)
+    } catch {
+    }
 };
 
-let first=(navigator.language||'en').startsWith('de')?'de':'en';
-try{const s=localStorage.getItem('lang');if(s==='de'||s==='en')first=s}catch{}
+let first = (navigator.language || 'en').startsWith('de') ? 'de' : 'en';
+try {
+    const s = localStorage.getItem('lang');
+    if (s === 'de' || s === 'en') first = s
+} catch {
+}
 setLang(first);
 
 // Die Karten entstehen erst hier, deshalb jetzt zum Anker springen
-if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

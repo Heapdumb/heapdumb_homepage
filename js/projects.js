@@ -35,7 +35,7 @@ const PROJECTS = [
                 de: 'Pakt-Limit und Wartezeit in der Config einstellbar',
                 en: 'Pact limit and steal cooldown in the config'
             },
-            {de: 'Funktioniert mit deinem Rechte-Plugin', en: 'Works with your permissions plugin'},
+            {de: 'Funktioniert mit deinem Permissions-Plugin', en: 'Works with your permissions plugin'},
         ],
         links: [
             {text: {de: 'Demo ausprobieren', en: 'Try the demo'}, url: 'demo.html'},
@@ -47,6 +47,9 @@ const PROJECTS = [
     {
         name: {de: 'Farb-Generator', en: 'Colour generator'},
         status: 'planned',
+        facts: [
+            [{de: 'Preis', en: 'Price'}, {de: 'Kostenlos!', en: 'Free!'}]
+        ],
         text: {
             de: 'Farben und Verläufe für Minecraft-Texte bauen und den Code kopieren.',
             en: 'Build colours and gradients for Minecraft texts and copy the code.',
