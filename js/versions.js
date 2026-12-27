@@ -2,6 +2,20 @@
 // Projekte, die hier fehlen, zeigen die Version aus projects.js.
 const VERSIONS = [
   {
+    "name": "Docs",
+    "versions": [
+      {
+        "version": "0.1.0",
+        "date": "2026-12-28",
+        "link": "https://heapdumb.github.io/docs/",
+        "text": {
+          "de": "Invsee-Unterkategorie hinzugefügt.",
+          "en": "Added the subcategory for the invsee-plugin"
+        }
+      }
+    ]
+  },
+  {
     "name": "PactSMP",
     "versions": [
       {
