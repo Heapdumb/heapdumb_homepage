@@ -51,7 +51,41 @@ const make = (tag, text, cls) => {
     return e
 };
 const slug = project => translateTo(project.name, 'en').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-const mark = project => make('span', translate(project.version) || translate(STATUS[project.status] ?? project.status), 'mark ' + project.status);
+
+// ---------- Versionen aus versions.js ----------
+const versionsOf = project => {
+    const names = [translateTo(project.name, 'de'), translateTo(project.name, 'en')].map(name => name.toLowerCase());
+    return (typeof VERSIONS === 'undefined' ? [] : VERSIONS).find(entry => names.includes(entry.name.toLowerCase()))?.versions ?? [];
+};
+// "Alpha 0.3.0", aber nicht "Beta 0.4.0-beta1"
+const versionLabel = v => v.channel && !v.version.toLowerCase().includes(v.channel) ? `${v.channel === 'alpha' ? 'Alpha' : 'Beta'} ${v.version}` : v.version;
+// Die neueste Version, sonst die aus projects.js
+const current = project => versionsOf(project)[0] ? versionLabel(versionsOf(project)[0]) : translate(project.version);
+const mark = project => make('span', current(project) || translate(STATUS[project.status] ?? project.status), 'mark ' + project.status);
+
+// Die letzten Versionen zum Aufklappen
+const unfolded = new Set(); // bleibt beim Wechsel der Sprache offen
+function history(project) {
+    const box = make('details', '', 'history'), list = make('ul'), key = slug(project);
+    box.open = unfolded.has(key);
+    box.ontoggle = () => box.open ? unfolded.add(key) : unfolded.delete(key);
+    list.append(...versionsOf(project).map(v => {
+        const item = make('li'), head = make('div');
+        head.append(make('b', versionLabel(v)));
+        if (v.date) head.append(make('span', new Date(v.date + 'T12:00').toLocaleDateString(lang === 'de' ? 'de-AT' : 'en-GB', {day: 'numeric', month: 'long', year: 'numeric'}), 'soft'));
+        if (v.link) {
+            const a = make('a', lang === 'de' ? 'Ansehen' : 'View');
+            a.href = v.link;
+            a.setAttribute('aria-label', `${a.textContent}: ${versionLabel(v)}`);
+            head.append(a);
+        }
+        item.append(head);
+        if (translate(v.text)) item.append(make('p', translate(v.text), 'soft'));
+        return item;
+    }));
+    box.append(make('summary', lang === 'de' ? 'Letzte Versionen' : 'Latest versions'), list);
+    return box;
+}
 
 // Große weiße Karte. Auf der Projektseite mit Funktionen
 function bigCard(project, tag, label, withFeatures) {
@@ -86,9 +120,10 @@ function bigCard(project, tag, label, withFeatures) {
         line.append(make('dt', name), dd);
         facts.append(line)
     };
-    fact(project.version ? 'Version' : 'Status', mark(project));
+    fact(current(project) ? 'Version' : 'Status', mark(project));
     project.facts?.forEach(([name, value]) => fact(translate(name), translate(value)));
     card.append(about, facts);
+    if (withFeatures && versionsOf(project).length) card.append(history(project));
     return card;
 }
 

@@ -50,6 +50,16 @@ nav .logo{gap:12px;margin-right:auto;font-weight:600;font-size:21px;text-decorat
 .about ul{margin:4px 0 0;padding-left:20px;display:grid;gap:4px}
 dl{margin:0}dl div{display:flex;justify-content:space-between;gap:16px;padding-block:11px;border-bottom:1px solid var(--line)}dl div:last-child{border:0}
 dt{color:var(--soft)}dd{margin:0;font-weight:600;text-align:right}
+/* Letzte Versionen zum Aufklappen */
+.history{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px}
+.history summary{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-weight:600;cursor:pointer;list-style:none}
+.history summary::-webkit-details-marker{display:none}
+.history summary::before{content:"";width:8px;height:8px;border:solid;border-width:2px 2px 0 0;transform:rotate(45deg);transition:transform .15s}
+.history[open] summary::before{transform:rotate(135deg)}
+.history ul{list-style:none;margin:0;padding:0}
+.history li{padding-block:12px;border-top:1px solid var(--line)}.history li:first-child{border:0}.history li:last-child{padding-bottom:0}
+.history li div{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px}.history li a{margin-left:auto;text-underline-offset:4px}
+.history li p{overflow-wrap:anywhere}
 .minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:24px}
 .mini{background:var(--panel);border-radius:18px;padding:22px 30px 26px;text-decoration:none}
 .mini:hover{background:var(--panel-hover)}
@@ -87,4 +97,4 @@ footer{font-size:15px;color:var(--soft);padding-block:22px;border-top:1px solid 
 .note{font-size:15px}
 .tool+.note{margin-top:18px;color:var(--soft)}
 @media(max-width:700px){nav{column-gap:18px}nav .logo{gap:8px;font-size:19px}.logo img{width:34px;height:34px}.lang{gap:6px}nav .lang{order:1}nav .theme{order:3;margin:0 -11px 0 auto}nav a:not(.logo){order:2}nav::after{content:"";order:1;width:100%}.card,.tool{grid-template-columns:minmax(0,1fr)}.mini{padding-inline:20px}}
-@media(prefers-reduced-motion:reduce){.lang i::after{transition:none}}
+@media(prefers-reduced-motion:reduce){.lang i::after,.history summary::before{transition:none}}
