@@ -9,7 +9,8 @@ const VERSIONS = [
         "channel": "alpha",
         "date": "2026-12-27",
         "text": {
-          "de": "/pact language <de/en>"
+          "de": "Einen Befehl zum Wechseln der Hauptsprache des Plugins hinzugefügt.",
+          "en": "Added a command to switch the main language of the plugin."
         }
       }
     ]
