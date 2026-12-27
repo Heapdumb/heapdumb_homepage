@@ -1,26 +1,25 @@
-// Gemeinsam für alle Seiten: Sprache, Projektliste und der Haufen
+// Gemeinsam für alle Seiten: Sprache und Projekte
 const $=id=>document.getElementById(id);
 
 // Deutsche Texte. Die englischen stehen direkt im HTML.
 const DE={
 navProjects:'Projekte',
-h1:'Plugins für deinen Minecraft-Server.',
-intro:'Wir bauen Plugins für Paper-Server. Gerade entsteht PactSMP, ein SMP, in dem jede Kraft einen Haken hat.',
-cta:'Projekte ansehen',cta2:'Zum Discord',
+h1:'Hallo, wir sind Heapdumb.',intro:'Wir bauen Plugins für Minecraft-Server.',
+ask:'Fragen oder eine Idee?',askLink:'Komm auf den Discord',
 demoP:'So funktioniert PactSMP: Jeder Kill stiehlt einen zufälligen Pakt. Drei kannst du haben, und jeder bringt seinen Nachteil mit.',
-buildH:'Projekte',all:'Alle Projekte',
 projectsH:'Projekte',projectsP:'Alles, woran wir arbeiten und was du schon benutzen kannst.',
 ideaH:'Dir fehlt ein Plugin?',ideaP:'Schreib uns auf Discord, was dein Server braucht. Vielleicht steht es bald hier.',
 demoH:'Besieg jemanden und schau, was du bekommst',
 mineH:'Deine Pakte',foeH:'Besiege einen Spieler',elseH:'Oder das hier',lava:'In die Leere fallen',again:'Neu starten',
 note:'Vereinfachte Demo. Im Spiel kannst du denselben Spieler nur alle 30 Minuten bestehlen.',
 joinH:'Welcher Pakt fehlt noch?',
-joinP:'Schreib uns deine Idee auf Discord: eine starke Kraft und ein fairer Nachteil. Dort erfährst du auch zuerst, wenn der Download bereit ist.',
-join1:'Zum Discord',join2:'Heapdumb auf GitHub',
+joinP:'Schreib uns deine Idee auf Discord: eine starke Kraft und ein fairer Nachteil. Dort suchen wir auch Leute zum Testen.',
+join1:'Zum Discord',
 foot:'Heapdumb. Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden.'
 };
 const STATUS={
 released:{de:'Fertig',en:'Released'},
+running:{de:'Läuft',en:'Running'},
 testing:{de:'Im Test',en:'In testing'},
 development:{de:'In Arbeit',en:'In development'},
 planned:{de:'Geplant',en:'Planned'},
@@ -29,34 +28,53 @@ paused:{de:'Pausiert',en:'Paused'}};
 let lang='en';
 const listeners=[];
 const onLanguage=run=>{listeners.push(run);run()};
-const translate=text=>typeof text==='string'?text:text?.[lang]??text?.en??text?.de??'';
+const translateTo=(text,l)=>typeof text==='string'?text:text?.[l]??text?.en??text?.de??'';
+const translate=text=>translateTo(text,lang);
 
 // ---------- Projekte aus projects.js ----------
-function projectCard(project){
-  const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
-  const card=make('article','','job '+(project.color??'grey')),about=make('div','','about');
-  const status=translate(STATUS[project.status]??project.status);
-  about.append(make('span',[status,project.versions].filter(Boolean).join(', '),'state'),make('h3',translate(project.name)),make('p',translate(project.text)));
+const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+const slug=project=>translateTo(project.name,'en').toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const mark=project=>make('span',translate(project.version)||translate(STATUS[project.status]??project.status),'mark '+project.status);
+
+// Große weiße Karte. Auf der Projektseite mit Funktionen
+function bigCard(project,tag,label,withFeatures){
+  const card=make('article','','card'),about=make('div','','about');
+  card.id=slug(project);
+  if(label)about.append(make('span',label,'soft'));
+  about.append(make(tag,translate(project.name)),make('p',translate(project.text),'soft'));
+  if(withFeatures&&project.features?.length){
+    const list=make('ul');
+    list.append(...project.features.map(f=>make('li',translate(f))));
+    about.append(list);
+  }
   if(project.links?.length){
     const row=make('div','','row');
     project.links.forEach((link,i)=>{const a=make('a',translate(link.text),i?'btn line':'btn');a.href=link.url;row.append(a)});
     about.append(row);
   }
-  card.append(about);
-  if(project.features?.length){
-    const list=make('ul');
-    list.append(...project.features.map(f=>make('li',translate(f))));
-    card.append(list);
-  }
+  const facts=make('dl');
+  const fact=(name,value)=>{const line=make('div'),dd=make('dd');dd.append(value);line.append(make('dt',name),dd);facts.append(line)};
+  fact(project.version?'Version':'Status',mark(project));
+  project.facts?.forEach(([name,value])=>fact(translate(name),translate(value)));
+  card.append(about,facts);
   return card;
 }
-const projectList=$('projects');
-if(projectList)onLanguage(()=>{
-  // data-max begrenzt die Anzahl, z. B. auf der Startseite
-  const all=typeof PROJECTS==='undefined'?[]:PROJECTS;
-  if(!all.length)console.error('Keine Projekte gefunden. Ist in js/projects.js ein Komma oder eine Klammer falsch?');
-  projectList.replaceChildren(...all.slice(0,Number(projectList.dataset.max)||all.length).map(projectCard));
+// Kleine Karte auf der Startseite, führt zur Projektseite
+function smallCard(project){
+  const card=make('a','','mini'),head=make('div');
+  card.href='projects.html#'+slug(project);
+  head.append(make('b',translate(project.name)),mark(project));
+  card.append(head,make('p',translate(project.text),'soft'));
+  return card;
+}
+const all=typeof PROJECTS==='undefined'?[]:PROJECTS;
+if(!all.length)console.error('Keine Projekte gefunden. Ist in js/projects.js ein Komma oder eine Klammer falsch?');
+
+if($('newest')&&all.length)onLanguage(()=>{
+  $('newest').replaceChildren(bigCard(all[0],'h2',lang==='de'?'Neuestes Projekt':'Newest project'));
+  $('more').replaceChildren(...all.slice(1,5).map(smallCard));
 });
+if($('projects'))onLanguage(()=>$('projects').replaceChildren(...all.map(p=>bigCard(p,'h2','',true))));
 
 // ---------- Sprache ----------
 const keyed=[...document.querySelectorAll('[data-k]')],EN={};
@@ -76,18 +94,9 @@ $('lang').onclick=()=>{
   try{localStorage.setItem('lang',l)}catch{}
 };
 
-// ---------- Der Haufen: Block fällt, Augen folgen der Maus ----------
-if($('fall')){
-const fall=$('fall');
-fall.onanimationend=()=>fall.classList.remove('go');
-fall.onclick=()=>fall.classList.add('go');
-const pupils=document.querySelectorAll('.pupil'),pile=document.querySelector('.pile');
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)addEventListener('pointermove',e=>{
-  const r=pile.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height*.6,d=Math.hypot(x,y)||1;
-  pupils.forEach((p,i)=>{const k=i?-5:6;p.style.transform=`translate(${x/d*k}px,${y/d*k}px)`});
-},{passive:true});
-}
-
 let first=(navigator.language||'en').startsWith('de')?'de':'en';
 try{const s=localStorage.getItem('lang');if(s==='de'||s==='en')first=s}catch{}
 setLang(first);
+
+// Die Karten entstehen erst hier, deshalb jetzt zum Anker springen
+if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();

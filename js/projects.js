@@ -1,14 +1,15 @@
 // ============================================================
-//  Alle Projekte. Neues Projekt: einen Block kopieren, oben
-//  einfügen und ausfüllen. Das oberste steht ganz vorne.
+//  Alle Projekte. Neues Projekt: einen Block kopieren, einfügen
+//  und ausfüllen. Das oberste steht auf der Startseite ganz groß.
 //
 //  name      Name vom Projekt
-//  status    'released', 'testing', 'development', 'planned' oder 'paused'
-//  versions  z. B. 'Paper 1.21.11'                       (optional)
-//  color     'orange', 'yellow', 'purple' oder 'grey'
+//  status    'released', 'running', 'testing', 'development',
+//            'planned' oder 'paused' (bestimmt auch die Farbe)
+//  version   z. B. 'Alpha 0.3.0', steht dann statt dem Status  (optional)
+//  facts     Zeilen rechts in der Karte: [Name, Wert]          (optional)
 //  text      Beschreibung auf Deutsch und Englisch
-//  features  Liste mit Funktionen                        (optional)
-//  links     Knöpfe, der erste ist hervorgehoben         (optional)
+//  features  Liste mit Funktionen, nur auf der Projektseite    (optional)
+//  links     Knöpfe, der erste ist hervorgehoben               (optional)
 //
 //  Ist ein Text in beiden Sprachen gleich, reicht 'Text'
 //  statt { de: 'Text', en: 'Text' }.
@@ -17,8 +18,12 @@ const PROJECTS = [
     {
         name: 'PactSMP',
         status: 'testing',
-        versions: 'Paper 1.21.11',
-        color: 'orange',
+        version: 'Alpha 0.3.0',
+        facts: [
+            [{de: 'Für', en: 'For'}, 'Paper 1.21.11'],
+            [{de: 'Sprachen', en: 'Languages'}, {de: 'DE und EN', en: 'DE and EN'}],
+            [{de: 'Pakte', en: 'Pacts'}, '4'],
+        ],
         text: {
             de: 'Jeder Spieler startet mit einem Pakt aus einer Kraft und einem Nachteil. Besiegst du jemanden, stiehlst du seinen, samt Nachteil.',
             en: 'Everyone starts with a pact: one power, one curse. Defeat a player and you steal theirs, including the curse.',
@@ -33,9 +38,30 @@ const PROJECTS = [
             {de: 'Funktioniert mit deinem Rechte-Plugin', en: 'Works with your permissions plugin'},
         ],
         links: [
-            {text: {de: 'Demo ausprobieren', en: 'Try the demo'}, url: 'index.html#try'},
+            {text: {de: 'Demo ausprobieren', en: 'Try the demo'}, url: 'demo.html'},
             {text: 'Modrinth', url: 'https://modrinth.com/plugin/pactsmp'},
             {text: 'GitHub', url: 'https://github.com/Heapdumb/PactSMP'}
+        ],
+    },
+
+    {
+        name: {de: 'Farb-Generator', en: 'Colour generator'},
+        status: 'planned',
+        text: {
+            de: 'Farben und Verläufe für Minecraft-Texte bauen und den Code kopieren.',
+            en: 'Build colours and gradients for Minecraft texts and copy the code.',
+        },
+    },
+
+    {
+        name: 'Heapdumb-Bot',
+        status: 'running',
+        text: {
+            de: 'Hilft auf unserem Discord beim Support und prüft Server-Logs auf häufige Fehler.',
+            en: 'Helps with support on our Discord and checks server logs for common problems.',
+        },
+        links: [
+            {text: {de: 'Zum Discord', en: 'Join the Discord'}, url: 'https://discord.gg/VXWcBRu4Sj'},
         ],
     },
 
@@ -43,8 +69,10 @@ const PROJECTS = [
     {
       name: 'Mein Plugin',
       status: 'development',
-      versions: 'Paper 1.21.11',
-      color: 'purple',
+      version: '0.1.0',
+      facts: [
+        [{ de: 'Für', en: 'For' }, 'Paper 1.21.11'],
+      ],
       text: {
         de: 'Was das Plugin macht, in ein bis zwei Sätzen.',
         en: 'What the plugin does, in one or two sentences.',

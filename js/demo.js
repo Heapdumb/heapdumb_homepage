@@ -1,4 +1,4 @@
-// Die spielbare Pakt-Demo auf der Startseite
+// Die spielbare Pakt-Demo auf demo.html
 {
 const MAX=3;
 const pacts={

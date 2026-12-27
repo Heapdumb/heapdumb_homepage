@@ -4,61 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Heapdumb plugins</title>
-<meta name="description" content="Heapdumb builds plugins for Paper servers, including PactSMP, an SMP where every power has a catch.">
+<meta name="description" content="Heapdumb builds plugins for Minecraft servers.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header class="band top"><div class="in">
-<nav aria-label="Main"><a class="logo" href="index.html"><span>heap<b>dumb</b></span></a><a href="projects.html" data-k="navProjects">Projects</a><a href="https://github.com/heapdumb">GitHub</a><a href="https://discord.gg/VXWcBRu4Sj">Discord</a>
+<header class="band"><div class="in">
+<nav aria-label="Main"><a class="logo" href="index.html"><img src="favicon.svg" alt="">Heapdumb</a><a href="projects.html" data-k="navProjects">Projects</a><a href="https://discord.gg/VXWcBRu4Sj">Discord</a><a href="https://github.com/heapdumb">GitHub</a>
 <button class="lang" id="lang" type="button" role="switch" aria-checked="true" aria-label="English">
 <span class="de"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M0 0h24v16H0z"/><path fill="#D00" d="M0 5.33h24V16H0z"/><path fill="#FFCE00" d="M0 10.67h24V16H0z"/></svg>DE</span><i></i>
 <span class="en"><svg viewBox="0 0 24 16" aria-hidden="true"><path fill="#012169" d="M0 0h24v16H0z"/><path stroke="#fff" stroke-width="3.2" d="M0 0l24 16M24 0L0 16"/><path stroke="#C8102E" stroke-width="1.3" d="M0 0l24 16M24 0L0 16"/><path stroke="#fff" stroke-width="5.3" d="M12 0v16M0 8h24"/><path stroke="#C8102E" stroke-width="3.2" d="M12 0v16M0 8h24"/></svg>EN</span></button></nav>
-<div class="hero">
-<div class="say">
-<h1 data-k="h1">Plugins for your Minecraft server.</h1>
-<p data-k="intro">We build plugins for Paper servers. Right now we are working on PactSMP, an SMP where every power has a catch.</p>
-<div class="row"><a class="btn" href="projects.html" data-k="cta">See the projects</a><a class="btn line" href="https://discord.gg/VXWcBRu4Sj" data-k="cta2">Join the Discord</a></div>
-</div>
-<svg class="pile" viewBox="86 72 340 324" role="img" aria-label="Heapdumb logo: a pile of blocks with a confused face, one block tumbling off the top">
-<g fill="#FFC83D"><rect x="122" y="312" width="84" height="94" rx="10"/><rect x="214" y="312" width="84" height="94" rx="10"/><rect x="306" y="312" width="84" height="94" rx="10"/><rect x="168" y="220" width="84" height="84" rx="10"/><rect x="260" y="220" width="84" height="84" rx="10"/></g>
-<g fill="#E0A51F"><path d="M122 376h84v30h-84zM214 376h84v30h-84zM306 376h84v30h-84z"/><path d="M168 292h84v2a10 10 0 0 1-10 10h-64a10 10 0 0 1-10-10zM260 292h84v2a10 10 0 0 1-10 10h-64a10 10 0 0 1-10-10z"/></g>
-<g class="fall go" id="fall"><rect x="226" y="110" width="84" height="84" rx="10" fill="#FF6A45"/><path d="M226 182h84v2a10 10 0 0 1-10 10h-64a10 10 0 0 1-10-10z" fill="#D94A28"/></g>
-<circle cx="210" cy="260" r="31" fill="#fff"/><circle cx="302" cy="260" r="22" fill="#fff"/>
-<circle class="pupil" cx="220" cy="269" r="13" fill="#1F1B3A"/><circle class="pupil" cx="296" cy="253" r="10" fill="#1F1B3A"/>
-<path d="M232 356l18-12 14 12 17-12" fill="none" stroke="#1F1B3A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-</div></div></header>
+</div></header>
 
-<main>
-<section class="band demo" id="try"><div class="in">
-<div><h2 data-k="demoH">Defeat someone and see what you get</h2><p style="margin-top:12px" data-k="demoP">This is how PactSMP works: each kill steals one random pact. You can carry three, and every one of them comes with its curse.</p></div>
-<div class="tool">
-<div class="play">
-<div><h3 data-k="mineH">Your pacts</h3><ul class="mine" id="mine"></ul></div>
-<div><h3 data-k="foeH">Defeat a player</h3><div class="foes" id="foes"></div></div>
-<div><h3 data-k="elseH">Or this</h3><div class="foes"><button type="button" id="fall-death" data-k="lava">Fall into the void</button><button type="button" id="again" data-k="again">Start over</button></div></div>
-</div>
-<div class="game"><div class="board" id="board"></div><div class="chat" id="chat" aria-live="polite"></div></div>
-</div>
-<p class="note" data-k="note">Simplified demo. In the game you can only steal from the same player every 30 minutes.</p>
-</div></section>
-
-<section class="band"><div class="in build">
-<h2 data-k="buildH">Projects</h2>
-<div class="jobs" id="projects" data-max="3"></div>
-<div class="row"><a class="btn line" href="projects.html" data-k="all">All projects</a></div>
-</div></section>
-
-<section class="band join"><div class="in">
-<h2 data-k="joinH">Which pact is missing?</h2>
-<p data-k="joinP">Tell us your idea on Discord: one strong power and one fair curse. That is also where you hear first when the download is ready.</p>
-<div class="row"><a class="btn" href="https://discord.gg/VXWcBRu4Sj" data-k="join1">Join the Discord</a><a class="btn line" href="https://github.com/heapdumb" data-k="join2">Heapdumb on GitHub</a></div>
-</div></section>
-</main>
+<main class="band"><div class="in">
+<div class="hello"><h1 data-k="h1">Hi, we are Heapdumb.</h1><p data-k="intro">We build plugins for Minecraft servers.</p></div>
+<div id="newest"></div>
+<div class="minis" id="more"></div>
+<p class="ask" style="max-width:none"><span data-k="ask">Questions or an idea?</span> <a href="https://discord.gg/VXWcBRu4Sj" data-k="askLink">Join our Discord</a></p>
+</div></main>
 
 <footer class="band"><div class="in" data-k="foot">Heapdumb. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</div></footer>
 <script src="js/projects.js"></script>
 <script src="js/script.js"></script>
-<script src="js/demo.js"></script>
 </body>
 </html>

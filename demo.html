@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PactSMP demo</title>
+<meta name="description" content="Try PactSMP: defeat players and steal their pacts.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="band"><div class="in">
+<nav aria-label="Main"><a class="logo" href="index.html"><img src="favicon.svg" alt="">Heapdumb</a><a href="projects.html" data-k="navProjects">Projects</a><a href="https://discord.gg/VXWcBRu4Sj">Discord</a><a href="https://github.com/heapdumb">GitHub</a>
+<button class="lang" id="lang" type="button" role="switch" aria-checked="true" aria-label="English">
+<span class="de"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M0 0h24v16H0z"/><path fill="#D00" d="M0 5.33h24V16H0z"/><path fill="#FFCE00" d="M0 10.67h24V16H0z"/></svg>DE</span><i></i>
+<span class="en"><svg viewBox="0 0 24 16" aria-hidden="true"><path fill="#012169" d="M0 0h24v16H0z"/><path stroke="#fff" stroke-width="3.2" d="M0 0l24 16M24 0L0 16"/><path stroke="#C8102E" stroke-width="1.3" d="M0 0l24 16M24 0L0 16"/><path stroke="#fff" stroke-width="5.3" d="M12 0v16M0 8h24"/><path stroke="#C8102E" stroke-width="3.2" d="M12 0v16M0 8h24"/></svg>EN</span></button></nav>
+</div></header>
+
+<main class="band"><div class="in">
+<div class="page"><h1 data-k="demoH">Defeat someone and see what you get</h1><p data-k="demoP">This is how PactSMP works: each kill steals one random pact. You can carry three, and every one of them comes with its curse.</p></div>
+<div class="tool">
+<div class="play">
+<div><h2 data-k="mineH">Your pacts</h2><ul class="mine" id="mine"></ul></div>
+<div><h2 data-k="foeH">Defeat a player</h2><div class="foes" id="foes"></div></div>
+<div><h2 data-k="elseH">Or this</h2><div class="foes"><button type="button" id="fall-death" data-k="lava">Fall into the void</button><button type="button" id="again" data-k="again">Start over</button></div></div>
+</div>
+<div class="game"><div class="board" id="board"></div><div class="chat" id="chat" aria-live="polite"></div></div>
+</div>
+<p class="note" data-k="note">Simplified demo. In the game you can only steal from the same player every 30 minutes.</p>
+<div class="idea"><h2 data-k="joinH">Which pact is missing?</h2><p class="soft" data-k="joinP">Tell us your idea on Discord: one strong power and one fair curse. We are also looking for testers there.</p><a class="btn" href="https://discord.gg/VXWcBRu4Sj" data-k="join1">Join the Discord</a></div>
+</div></main>
+
+<footer class="band"><div class="in" data-k="foot">Heapdumb. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</div></footer>
+<script src="js/projects.js"></script>
+<script src="js/script.js"></script>
+<script src="js/demo.js"></script>
+</body>
+</html>
