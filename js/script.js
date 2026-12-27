@@ -1,4 +1,4 @@
-// Gemeinsam für alle Seiten: Sprache und Projekte
+// Gemeinsam für alle Seiten: Sprache, Darkmode und Projekte
 const $ = id => document.getElementById(id);
 
 // Deutsche Texte. Die englischen stehen direkt im HTML.
@@ -126,7 +126,25 @@ $('lang').onclick = () => {
     }
 };
 
-let first = (navigator.language || 'en').startsWith('de') ? 'de' : 'en';
+// ---------- Darkmode (Startwert kommt aus theme.js) ----------
+const isDark = () => document.documentElement.dataset.theme === 'dark';
+const labelTheme = () => {
+    const text = lang === 'de' ? (isDark() ? 'Heller Modus' : 'Dunkler Modus') : (isDark() ? 'Light mode' : 'Dark mode');
+    $('theme').title = text;
+    $('theme').setAttribute('aria-label', text);
+};
+$('theme').onclick = () => {
+    const theme = isDark() ? 'light' : 'dark';
+    document.documentElement.dataset.theme = theme;
+    labelTheme();
+    try {
+        localStorage.setItem('theme', theme)
+    } catch {
+    }
+};
+onLanguage(labelTheme);
+
+let first = 'en'; // Standard, eine eigene Auswahl wird gemerkt
 try {
     const s = localStorage.getItem('lang');
     if (s === 'de' || s === 'en') first = s
