@@ -66,9 +66,15 @@ function bigCard(project, tag, label, withFeatures) {
     }
     if (project.links?.length) {
         const row = make('div', '', 'row');
-        project.links.forEach((link, i) => {
-            const a = make('a', translate(link.text), i ? 'btn line' : 'btn');
-            a.href = link.url;
+        const first = project.links.find(link => !link.off);
+        project.links.forEach(link => {
+            // off: true macht den Knopf grau und nicht anklickbar
+            const a = make('a', translate(link.text), link.off ? 'btn off' : link === first ? 'btn' : 'btn line');
+            if (link.off) {
+                a.title = lang === 'de' ? 'Kommt bald' : 'Coming soon';
+                a.setAttribute('role', 'link');
+                a.setAttribute('aria-disabled', 'true');
+            } else a.href = link.url;
             row.append(a)
         });
         about.append(row);

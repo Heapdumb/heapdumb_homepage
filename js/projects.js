@@ -10,6 +10,9 @@
 //  text      Beschreibung auf Deutsch und Englisch
 //  features  Liste mit Funktionen, nur auf der Projektseite    (optional)
 //  links     Knöpfe, der erste ist hervorgehoben               (optional)
+//            Mit off: true wird ein Knopf grau und ist nicht
+//            anklickbar, die url kann dann fehlen:
+//            {text: 'Modrinth', off: true}
 //
 //  Ist ein Text in beiden Sprachen gleich, reicht 'Text'
 //  statt { de: 'Text', en: 'Text' }.
@@ -20,7 +23,7 @@ const PROJECTS = [
         status: 'testing',
         version: 'Alpha 0.3.0',
         facts: [
-            [{de: 'Für', en: 'For'}, 'Paper 1.21.11'],
+            [{de: 'Für', en: 'For'}, 'Paper: 1.21.11 - 26.4.1'],
             [{de: 'Sprachen', en: 'Languages'}, {de: 'DE und EN', en: 'DE and EN'}],
             [{de: 'Pakte', en: 'Pacts'}, '4'],
         ],
@@ -38,9 +41,26 @@ const PROJECTS = [
             {de: 'Funktioniert mit deinem Permissions-Plugin', en: 'Works with your permissions plugin'},
         ],
         links: [
-            {text: {de: 'Demo ausprobieren', en: 'Try the demo'}, url: 'demo.html'},
-            {text: 'Modrinth', url: 'https://modrinth.com/plugin/pactsmp'},
+            {text: 'Modrinth', off: true},
             {text: 'GitHub', url: 'https://github.com/Heapdumb/PactSMP'}
+        ],
+    },
+
+    {
+        name: 'Invsee',
+        status: 'development',
+        version: '',
+        facts: [
+            [{de: 'Für', en: 'For'}, 'Paper: 1.21.11 - 26.4.1'],
+            [{de: 'Sprachen', en: 'Languages'}, {de: 'DE und EN', en: 'DE and EN'}],
+        ],
+        text: {
+            de: 'Über einen Befehl das Inventar jedes Spielers einsehen und/oder Dinge herausnehmen bzw. verschieben.',
+            en: 'Taking items out of a players inventory or seeing the whole inventory through a command.',
+        },
+        links: [
+            {text: 'Modrinth', off: true},
+            {text: 'GitHub', off: true},
         ],
     },
 
@@ -54,6 +74,9 @@ const PROJECTS = [
             de: 'Farben und Verläufe für Minecraft-Texte bauen und den Code kopieren.',
             en: 'Build colours and gradients for Minecraft texts and copy the code.',
         },
+        links: [
+            {text: 'Generator', off: true},
+        ],
     },
 
     {
