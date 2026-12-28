@@ -5,6 +5,14 @@ const VERSIONS = [
     "name": "Invsee",
     "versions": [
       {
+        "version": "0.1.1",
+        "date": "2026-12-28",
+        "text": {
+          "de": "Das Inventar eines beliebigen Spielers ansehen und bearbeiten hat in der Testphase fehlerfrei funktioniert. Alle Nachrichten sind auf Englisch und Deutsch verfügbar und werden automatisch anhand der Sprache des Spielers ausgesucht.",
+          "en": "Viewing and editing the inventory of any online player worked flawless during testing. All messages are available in English and German, picked automatically from the player's Minecraft language."
+        }
+      },
+      {
         "version": "0.1.1-alpha1",
         "channel": "alpha",
         "date": "2026-12-28",
