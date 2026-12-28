@@ -18,37 +18,10 @@
 //  statt { de: 'Text', en: 'Text' }.
 // ============================================================
 const PROJECTS = [
-    /*{
-        name: 'PactSMP',
-        status: 'testing',
-        version: 'Alpha 0.3.0',
-        facts: [
-            [{de: 'Für', en: 'For'}, 'Paper: 1.21.11 - 26.4.1'],
-            [{de: 'Sprachen', en: 'Languages'}, {de: 'DE und EN', en: 'DE and EN'}],
-            [{de: 'Pakte', en: 'Pacts'}, '4'],
-        ],
-        text: {
-            de: 'Jeder Spieler startet mit einem Pakt aus einer Kraft und einem Nachteil. Besiegst du jemanden, stiehlst du seinen, samt Nachteil.',
-            en: 'Everyone starts with a pact: one power, one curse. Defeat a player and you steal theirs, including the curse.',
-        },
-        features: [
-            {de: 'Vier Pakte: Glut, Schatten, Gier und Wind', en: 'Four pacts: Ember, Shadow, Greed and Wind'},
-            {de: 'Scoreboard und Pakt-Symbole in der Tab-Liste', en: 'Scoreboard and pact symbols in the tab list'},
-            {
-                de: 'Pakt-Limit und Wartezeit in der Config einstellbar',
-                en: 'Pact limit and steal cooldown in the config'
-            },
-            {de: 'Funktioniert mit deinem Permissions-Plugin', en: 'Works with your permissions plugin'},
-        ],
-        links: [
-            {text: 'Modrinth', off: true},
-            {text: 'GitHub', url: 'https://github.com/Heapdumb/PactSMP'}
-        ],
-    },*/
 
     {
         name: 'Vanish',
-        status: 'development',
+        status: 'planned',
         version: '',
         facts: [
             [{de: 'Für', en: 'For'}, 'Paper: 1.21.11 - 26.4.1'],
@@ -79,6 +52,34 @@ const PROJECTS = [
         links: [
             {text: 'Modrinth', off: true},
             {text: 'GitHub', off: true},
+        ],
+    },
+
+    {
+        name: 'PactSMP',
+        status: 'paused',
+        version: 'Alpha 0.3.0',
+        facts: [
+            [{de: 'Für', en: 'For'}, 'Paper: 1.21.11 - 26.4.1'],
+            [{de: 'Sprachen', en: 'Languages'}, {de: 'DE und EN', en: 'DE and EN'}],
+            [{de: 'Pakte', en: 'Pacts'}, '4'],
+        ],
+        text: {
+            de: 'Jeder Spieler startet mit einem Pakt aus einer Kraft und einem Nachteil. Besiegst du jemanden, stiehlst du seinen, samt Nachteil.',
+            en: 'Everyone starts with a pact: one power, one curse. Defeat a player and you steal theirs, including the curse.',
+        },
+        features: [
+            {de: 'Vier Pakte: Glut, Schatten, Gier und Wind', en: 'Four pacts: Ember, Shadow, Greed and Wind'},
+            {de: 'Scoreboard und Pakt-Symbole in der Tab-Liste', en: 'Scoreboard and pact symbols in the tab list'},
+            {
+                de: 'Pakt-Limit und Wartezeit in der Config einstellbar',
+                en: 'Pact limit and steal cooldown in the config'
+            },
+            {de: 'Funktioniert mit deinem Permissions-Plugin', en: 'Works with your permissions plugin'},
+        ],
+        links: [
+            {text: 'Modrinth', off: true},
+            {text: 'GitHub', url: 'https://github.com/Heapdumb/PactSMP'}
         ],
     },
 
