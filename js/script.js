@@ -57,11 +57,21 @@ const versionsOf = project => {
     const names = [translateTo(project.name, 'de'), translateTo(project.name, 'en')].map(name => name.toLowerCase());
     return (typeof VERSIONS === 'undefined' ? [] : VERSIONS).find(entry => names.includes(entry.name.toLowerCase()))?.versions ?? [];
 };
-// "Alpha 0.3.0", aber nicht "Beta 0.4.0-beta1"
-const versionLabel = v => v.channel && !v.version.toLowerCase().includes(v.channel) ? `${v.channel === 'alpha' ? 'Alpha' : 'Beta'} ${v.version}` : v.version;
-// Die neueste Version, sonst die aus projects.js
-const current = project => versionsOf(project)[0] ? versionLabel(versionsOf(project)[0]) : translate(project.version);
-const mark = project => make('span', current(project) || translate(STATUS[project.status] ?? project.status), 'mark ' + project.status);
+// Farbiges Schild wie auf der Team-Website. Ohne Kanal ist es eine fertige Version
+const CHANNELS = {alpha: 'Alpha', beta: 'Beta', release: 'Release'};
+const badge = v => {
+    const channel = CHANNELS[v.channel] ? v.channel : 'release';
+    return make('span', CHANNELS[channel], 'badge ' + channel);
+};
+// Die neueste Version mit Schild, sonst Version oder Status aus projects.js
+const hasVersion = project => versionsOf(project).length > 0 || Boolean(translate(project.version));
+function mark(project) {
+    const newest = versionsOf(project)[0];
+    if (!newest) return make('span', translate(project.version) || translate(STATUS[project.status] ?? project.status), 'mark ' + project.status);
+    const box = make('span', '', 'version');
+    box.append(make('span', newest.version), badge(newest));
+    return box;
+}
 
 // Die letzten Versionen zum Aufklappen
 const unfolded = new Set(); // bleibt beim Wechsel der Sprache offen
@@ -69,14 +79,15 @@ function history(project) {
     const box = make('details', '', 'history'), list = make('ul'), key = slug(project);
     box.open = unfolded.has(key);
     box.ontoggle = () => box.open ? unfolded.add(key) : unfolded.delete(key);
-    list.append(...versionsOf(project).map(v => {
+    list.append(...versionsOf(project).map((v, i) => {
         const item = make('li'), head = make('div');
-        head.append(make('b', versionLabel(v)));
+        head.append(make('b', v.version), badge(v));
+        if (i === 0) head.append(make('span', lang === 'de' ? 'Neueste' : 'Latest', 'badge newest'));
         if (v.date) head.append(make('span', new Date(v.date + 'T12:00').toLocaleDateString(lang === 'de' ? 'de-AT' : 'en-GB', {day: 'numeric', month: 'long', year: 'numeric'}), 'soft'));
         if (v.link) {
             const a = make('a', lang === 'de' ? 'Ansehen' : 'View');
             a.href = v.link;
-            a.setAttribute('aria-label', `${a.textContent}: ${versionLabel(v)}`);
+            a.setAttribute('aria-label', `${a.textContent}: ${v.version}`);
             head.append(a);
         }
         item.append(head);
@@ -120,7 +131,7 @@ function bigCard(project, tag, label, withFeatures) {
         line.append(make('dt', name), dd);
         facts.append(line)
     };
-    fact(current(project) ? 'Version' : 'Status', mark(project));
+    fact(hasVersion(project) ? 'Version' : 'Status', mark(project));
     project.facts?.forEach(([name, value]) => fact(translate(name), translate(value)));
     card.append(about, facts);
     if (withFeatures && versionsOf(project).length) card.append(history(project));
