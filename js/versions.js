@@ -5,6 +5,15 @@ const VERSIONS = [
     "name": "Invsee",
     "versions": [
       {
+        "version": "0.2.0-alpha3",
+        "channel": "alpha",
+        "date": "2026-12-28",
+        "text": {
+          "de": "Vertauschte Nachrichten bei falsche Commandausführung behoben.",
+          "en": "Fixed switched usage messages."
+        }
+      },
+      {
         "version": "0.2.0-alpha2",
         "channel": "alpha",
         "date": "2026-12-28",
@@ -38,11 +47,6 @@ const VERSIONS = [
           "de": "Platzhalter behoben.",
           "en": "Fixed placeholders."
         }
-      },
-      {
-        "version": "0.1.0-alpha1",
-        "channel": "alpha",
-        "date": "2026-12-28"
       }
     ]
   },
