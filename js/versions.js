@@ -5,6 +5,15 @@ const VERSIONS = [
     "name": "Invsee",
     "versions": [
       {
+        "version": "0.2.0-alpha1",
+        "channel": "alpha",
+        "date": "2026-12-28",
+        "text": {
+          "de": "Konfiguration der Nachrichten verändert, /ecsee <Spieler>-Command hinzugefügt und die Permissions wurden verändert.",
+          "en": "The messages configuration changed, /ecsee <Player>-Command added and the permission got changed."
+        }
+      },
+      {
         "version": "0.1.1",
         "date": "2026-12-28",
         "text": {
