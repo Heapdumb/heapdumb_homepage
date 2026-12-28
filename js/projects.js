@@ -18,7 +18,7 @@
 //  statt { de: 'Text', en: 'Text' }.
 // ============================================================
 const PROJECTS = [
-    {
+    /*{
         name: 'PactSMP',
         status: 'testing',
         version: 'Alpha 0.3.0',
@@ -43,6 +43,24 @@ const PROJECTS = [
         links: [
             {text: 'Modrinth', off: true},
             {text: 'GitHub', url: 'https://github.com/Heapdumb/PactSMP'}
+        ],
+    },*/
+
+    {
+        name: 'Vanish',
+        status: 'development',
+        version: '',
+        facts: [
+            [{de: 'Für', en: 'For'}, 'Paper: 1.21.11 - 26.4.1'],
+            [{de: 'Sprachen', en: 'Languages'}, {de: 'DE und EN', en: 'DE and EN'}],
+        ],
+        text: {
+            de: 'Mache dich für andere Spieler auf dem Server unsichtbar.',
+            en: 'Make yourself invisible from other players on the server.',
+        },
+        links: [
+            {text: 'Modrinth', off: true},
+            {text: 'GitHub', off: true},
         ],
     },
 
