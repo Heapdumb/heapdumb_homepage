@@ -2,6 +2,16 @@
 // Projekte, die hier fehlen, zeigen die Version aus projects.js.
 const VERSIONS = [
   {
+    "name": "Invsee",
+    "versions": [
+      {
+        "version": "0.1.0-alpha1",
+        "channel": "alpha",
+        "date": "2026-12-28"
+      }
+    ]
+  },
+  {
     "name": "PactSMP",
     "versions": [
       {
