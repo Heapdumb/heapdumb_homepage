@@ -5,6 +5,15 @@ const VERSIONS = [
     "name": "Invsee",
     "versions": [
       {
+        "version": "0.1.1-alpha1",
+        "channel": "alpha",
+        "date": "2026-12-28",
+        "text": {
+          "de": "Platzhalter behoben.",
+          "en": "Fixed placeholders."
+        }
+      },
+      {
         "version": "0.1.0-alpha1",
         "channel": "alpha",
         "date": "2026-12-28"
