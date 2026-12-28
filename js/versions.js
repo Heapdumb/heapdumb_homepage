@@ -5,6 +5,15 @@ const VERSIONS = [
     "name": "Invsee",
     "versions": [
       {
+        "version": "0.2.0-alpha2",
+        "channel": "alpha",
+        "date": "2026-12-28",
+        "text": {
+          "de": "Plugin konnte durch einen Initialisierungsfehler nicht gestartet werden welcher nun behoben wurde.",
+          "en": "Plugin could not start due to an initialization error which has now been fixed."
+        }
+      },
+      {
         "version": "0.2.0-alpha1",
         "channel": "alpha",
         "date": "2026-12-28",
