@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://heapdumb.de/sitemap.xml
+Sitemap: https://docs.heapdumb.de/sitemap.xml
