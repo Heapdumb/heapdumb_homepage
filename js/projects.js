@@ -33,7 +33,7 @@ const PROJECTS = [
         },
         links: [
             {text: 'Download', off: true},
-            {text: 'GitHub', url: 'https://github.com/Heapdumb/Invsee/'},
+            {text: 'GitHub', off: true},
         ],
     },
 
@@ -51,7 +51,7 @@ const PROJECTS = [
         },
         links: [
             {text: 'Modrinth', off: true},
-            {text: 'GitHub', off: true},
+            {text: 'GitHub', url: 'https://github.com/Heapdumb/Invsee/'},
         ],
     },
 
