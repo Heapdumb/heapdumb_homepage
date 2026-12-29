@@ -106,3 +106,13 @@ footer{font-size:15px;color:var(--soft);padding-block:22px;border-top:1px solid 
 
 /* Sehr schmale Handys: ohne Flaggen und enger, damit die Leiste in zwei Zeilen passt */
 @media(max-width:385px){nav{column-gap:13px;font-size:16px}.lang svg{display:none}}
+
+/* Log-Prüfer */
+.logform{display:grid;gap:10px}.logform label{font-weight:600}.logform .row{margin-top:6px}
+.logform textarea{width:100%;padding:16px 18px;border:1.5px solid var(--border);border-radius:12px;background:var(--card);color:var(--ink);font:16px/1.5 ui-monospace,Consolas,monospace;resize:vertical}
+.logform.drop textarea{border-color:var(--focus);background:var(--panel-hover)}
+button.btn{border:0;font-family:inherit;cursor:pointer}
+.result{background:var(--card);border-radius:18px;padding:clamp(20px,3.4vw,34px);margin-top:28px;scroll-margin-top:20px}
+.result h2{font-size:26px}.result>p{margin-top:8px}
+.result ol{margin:14px 0 0;padding-left:24px}.result li{padding-block:7px;overflow-wrap:anywhere}
+.result code{padding:1px 6px;border-radius:6px;background:var(--panel);font:.9em ui-monospace,Consolas,monospace}

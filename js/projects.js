@@ -42,6 +42,21 @@ const PROJECTS = [
     },
 
     {
+        name: {de: 'Log-Prüfer', en: 'Log checker'},
+        status: 'running',
+        facts: [
+            [{de: 'Preis', en: 'Price'}, {de: 'Kostenlos!', en: 'Free!'}]
+        ],
+        text: {
+            de: 'Server-Log einfügen und sofort sehen, was nicht stimmt und wie du es behebst.',
+            en: 'Paste your server log and see right away what is wrong and how to fix it.',
+        },
+        links: [
+            {text: {de: 'Log prüfen', en: 'Check a log'}, url: 'logs.html'},
+        ],
+    },
+
+    {
         name: 'Vanish',
         status: 'planned',
         version: '',

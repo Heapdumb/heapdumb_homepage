@@ -23,6 +23,15 @@ const DE = {
     joinH: 'Welcher Pakt fehlt noch?',
     joinP: 'Schreib uns deine Idee auf Discord: eine starke Kraft und ein fairer Nachteil. Dort suchen wir auch Leute zum Testen.',
     join1: 'Zum Discord',
+    logH: 'Log-Prüfer für Minecraft-Server',
+    logP: 'Füg dein Server-Log ein und sieh, was nicht stimmt und wie du es behebst. Dein Log bleibt in deinem Browser und wird nicht hochgeladen.',
+    logLabel: 'Dein Log',
+    logHint: 'Du findest es auf deinem Server unter logs/latest.log. Du kannst die Datei auch hierher ziehen.',
+    logCheck: 'Log prüfen',
+    logFile: 'Datei auswählen',
+    logExample: 'Beispiel zeigen',
+    logHelpH: 'Du kommst nicht weiter?',
+    logHelpP: 'Frag auf unserem Discord. Wir helfen bei jedem Minecraft-Server, nicht nur bei unseren eigenen Plugins.',
     foot: 'Heapdumb. Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden.'
 };
 const STATUS = {
@@ -150,7 +159,7 @@ function smallCard(project) {
 }
 
 const all = typeof PROJECTS === 'undefined' ? [] : PROJECTS;
-if (!all.length) console.error('Keine Projekte gefunden. Ist in js/projects.js ein Komma oder eine Klammer falsch?');
+if (!all.length && ($('newest') || $('projects'))) console.error('Keine Projekte gefunden. Ist in js/projects.js ein Komma oder eine Klammer falsch?');
 
 if ($('newest') && all.length) onLanguage(() => {
     $('newest').replaceChildren(bigCard(all[0], 'h2', lang === 'de' ? 'Neuestes Projekt' : 'Newest project'));
