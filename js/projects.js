@@ -10,8 +10,12 @@
 //  text      Beschreibung auf Deutsch und Englisch
 //  features  Liste mit Funktionen, nur auf der Projektseite    (optional)
 //  links     Knöpfe, der erste ist hervorgehoben               (optional)
+//            Ohne url führt ein Knopf automatisch zur neuesten Version:
+//            {text: 'Download'}
+//            Den Link dafür trägt die Team-Website ein. Gibt es noch
+//            keinen, ist der Knopf grau.
 //            Mit off: true wird ein Knopf grau und ist nicht
-//            anklickbar, die url kann dann fehlen:
+//            anklickbar, egal ob es einen Link gibt:
 //            {text: 'Modrinth', off: true}
 //
 //  Ist ein Text in beiden Sprachen gleich, reicht 'Text'
@@ -32,7 +36,7 @@ const PROJECTS = [
             en: 'Taking items out of a players inventory or seeing the whole inventory through a command.',
         },
         links: [
-            {text: 'Download', off: true},
+            {text: 'Download'},
             {text: 'GitHub', url: 'https://github.com/Heapdumb/Invsee/'},
         ],
     },
@@ -50,7 +54,7 @@ const PROJECTS = [
             en: 'Make yourself invisible from other players on the server.',
         },
         links: [
-            {text: 'Download', off: true},
+            {text: 'Download'},
             {text: 'GitHub', off: true},
         ],
     },
@@ -68,7 +72,7 @@ const PROJECTS = [
             en: 'The fundamentals almost every server needs!',
         },
         links: [
-            {text: 'Download', off: true},
+            {text: 'Download'},
             {text: 'GitHub', off: true},
         ],
     },
@@ -145,6 +149,7 @@ const PROJECTS = [
         { de: 'Zweite Funktion', en: 'Second feature' },
       ],
       links: [
+        { text: 'Download' },
         { text: 'Modrinth', url: 'https://modrinth.com/plugin/...' },
         { text: 'GitHub', url: 'https://github.com/heapdumb/...' },
       ],

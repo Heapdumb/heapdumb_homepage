@@ -111,15 +111,17 @@ function bigCard(project, tag, label, withFeatures) {
     }
     if (project.links?.length) {
         const row = make('div', '', 'row');
-        const first = project.links.find(link => !link.off);
-        project.links.forEach(link => {
-            // off: true macht den Knopf grau und nicht anklickbar
-            const a = make('a', translate(link.text), link.off ? 'btn off' : link === first ? 'btn' : 'btn line');
-            if (link.off) {
+        // Ohne url führt ein Knopf zur neuesten Version, die einen Link hat. Gibt es noch keine, bleibt er grau
+        const newest = versionsOf(project).find(v => v.link)?.link;
+        const links = project.links.map(link => ({text: link.text, url: link.off ? '' : translate(link.url) || newest}));
+        const first = links.find(link => link.url);
+        links.forEach(link => {
+            const a = make('a', translate(link.text), !link.url ? 'btn off' : link === first ? 'btn' : 'btn line');
+            if (!link.url) {
                 a.title = lang === 'de' ? 'Kommt bald' : 'Coming soon';
                 a.setAttribute('role', 'link');
                 a.setAttribute('aria-disabled', 'true');
-            } else a.href = translate(link.url);
+            } else a.href = link.url;
             row.append(a)
         });
         about.append(row);
