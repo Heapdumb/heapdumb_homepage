@@ -55,7 +55,7 @@ const PROJECTS = [
         ],
     },
 
-    {
+    /*{
         name: 'PactSMP',
         status: 'paused',
         version: 'Alpha 0.3.0',
@@ -81,7 +81,7 @@ const PROJECTS = [
             {text: 'Modrinth', off: true},
             {text: 'GitHub', url: 'https://github.com/Heapdumb/PactSMP'}
         ],
-    },
+    },*/
 
     {
         name: {de: 'Farb-Generator', en: 'Colour generator'},
