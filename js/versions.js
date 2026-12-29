@@ -7,6 +7,7 @@ const VERSIONS = [
       {
         "version": "0.2.0",
         "date": "2026-12-29",
+        "link": "https://github.com/Heapdumb/Invsee/releases/tag/v0.2.0",
         "text": {
           "de": "Alle Tests liefen fehlerfrei.",
           "en": "All tests went without any errors"
