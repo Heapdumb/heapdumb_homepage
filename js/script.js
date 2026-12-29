@@ -119,7 +119,7 @@ function bigCard(project, tag, label, withFeatures) {
                 a.title = lang === 'de' ? 'Kommt bald' : 'Coming soon';
                 a.setAttribute('role', 'link');
                 a.setAttribute('aria-disabled', 'true');
-            } else a.href = link.url;
+            } else a.href = translate(link.url);
             row.append(a)
         });
         about.append(row);
@@ -163,6 +163,8 @@ for (const e of keyed) EN[e.dataset.k] = e.textContent;
 function setLang(l) {
     lang = l;
     document.documentElement.lang = l;
+    $('docs').textContent = l === 'de' ? 'Doku' : 'Docs';
+    $('docs').href = 'https://docs.heapdumb.de/' + (l === 'de' ? 'de/' : '');
     const t = l === 'de' ? DE : EN;
     for (const e of keyed) e.textContent = t[e.dataset.k] ?? EN[e.dataset.k];
     $('lang').setAttribute('aria-checked', l === 'en');
