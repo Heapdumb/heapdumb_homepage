@@ -39,7 +39,7 @@ const PROJECTS = [
 
     {
         name: 'Invsee',
-        status: 'development',
+        status: 'released',
         version: '',
         facts: [
             [{de: 'Für', en: 'For'}, 'Paper: 1.21.11 - 26.4.1'],
