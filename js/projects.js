@@ -20,24 +20,6 @@
 const PROJECTS = [
 
     {
-        name: 'Vanish',
-        status: 'planned',
-        version: '',
-        facts: [
-            [{de: 'Für', en: 'For'}, 'Paper: 1.21.11 - 26.4.1'],
-            [{de: 'Sprachen', en: 'Languages'}, {de: 'DE und EN', en: 'DE and EN'}],
-        ],
-        text: {
-            de: 'Mache dich für andere Spieler auf dem Server unsichtbar.',
-            en: 'Make yourself invisible from other players on the server.',
-        },
-        links: [
-            {text: 'Download', off: true},
-            {text: 'GitHub', off: true},
-        ],
-    },
-
-    {
         name: 'Invsee',
         status: 'released',
         version: '',
@@ -52,6 +34,24 @@ const PROJECTS = [
         links: [
             {text: 'Download', off: true},
             {text: 'GitHub', url: 'https://github.com/Heapdumb/Invsee/'},
+        ],
+    },
+
+    {
+        name: 'Vanish',
+        status: 'planned',
+        version: '',
+        facts: [
+            [{de: 'Für', en: 'For'}, 'Paper: 1.21.11 - 26.4.1'],
+            [{de: 'Sprachen', en: 'Languages'}, {de: 'DE und EN', en: 'DE and EN'}],
+        ],
+        text: {
+            de: 'Mache dich für andere Spieler auf dem Server unsichtbar.',
+            en: 'Make yourself invisible from other players on the server.',
+        },
+        links: [
+            {text: 'Download', off: true},
+            {text: 'GitHub', off: true},
         ],
     },
 
