@@ -50,7 +50,7 @@ const PROJECTS = [
             en: 'Taking items out of a players inventory or seeing the whole inventory through a command.',
         },
         links: [
-            {text: 'Modrinth', off: true},
+            {text: 'Download', off: true},
             {text: 'GitHub', url: 'https://github.com/Heapdumb/Invsee/'},
         ],
     },
