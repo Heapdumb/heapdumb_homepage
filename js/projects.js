@@ -32,8 +32,8 @@ const PROJECTS = [
             en: 'Make yourself invisible from other players on the server.',
         },
         links: [
-            {text: 'Modrinth', off: true},
-            {text: 'GitHub', off: true},
+            {text: 'Download', off: true},
+            {text: 'GitHub', url: 'https://github.com/Heapdumb/Invsee/'},
         ],
     },
 
