@@ -5,6 +5,15 @@ const VERSIONS = [
     "name": "Invsee",
     "versions": [
       {
+        "version": "0.2.1-beta1",
+        "channel": "beta",
+        "date": "2026-12-29",
+        "text": {
+          "de": "Bessere Lesbarkeit und Funktionalität der beiden Konfigurationsdateien für die Nachrichten.",
+          "en": "Better readability and functionality of the config files for the messages."
+        }
+      },
+      {
         "version": "0.2.0",
         "date": "2026-12-29",
         "link": "https://github.com/Heapdumb/Invsee/releases/tag/v0.2.0",
@@ -38,15 +47,6 @@ const VERSIONS = [
         "text": {
           "de": "Plugin konnte durch einen Initialisierungsfehler nicht gestartet werden welcher nun behoben wurde.",
           "en": "Plugin could not start due to an initialization error which has now been fixed."
-        }
-      },
-      {
-        "version": "0.2.0-alpha1",
-        "channel": "alpha",
-        "date": "2026-12-28",
-        "text": {
-          "de": "Konfiguration der Nachrichten verändert, /ecsee <Spieler>-Command hinzugefügt und die Permissions wurden verändert.",
-          "en": "The messages configuration changed, /ecsee <Player>-Command added and the permission got changed."
         }
       }
     ]
