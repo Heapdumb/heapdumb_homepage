@@ -55,6 +55,24 @@ const PROJECTS = [
         ],
     },
 
+    {
+        name: 'Server-Essentials',
+        status: 'planned',
+        version: '',
+        facts: [
+            [{de: 'Für', en: 'For'}, 'Paper: 1.21.11 - 26.4.1'],
+            [{de: 'Sprachen', en: 'Languages'}, {de: 'DE und EN', en: 'DE and EN'}],
+        ],
+        text: {
+            de: 'Die Grundlagen die so gut wie jeder Server braucht!',
+            en: 'The fundamentals almost every server needs!',
+        },
+        links: [
+            {text: 'Download', off: true},
+            {text: 'GitHub', off: true},
+        ],
+    },
+
     /*{
         name: 'PactSMP',
         status: 'paused',
