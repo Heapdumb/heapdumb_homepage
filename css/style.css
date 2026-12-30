@@ -116,3 +116,11 @@ button.btn{border:0;font-family:inherit;cursor:pointer}
 .result h2{font-size:26px}.result>p{margin-top:8px}
 .result ol{margin:14px 0 0;padding-left:24px}.result li{padding-block:7px;overflow-wrap:anywhere}
 .result code{padding:1px 6px;border-radius:6px;background:var(--panel);font:.9em ui-monospace,Consolas,monospace}
+
+/* Impressum und Datenschutz. Beide Sprachen stehen im HTML, sichtbar ist die gewählte */
+.legal{display:flex;flex-wrap:wrap;gap:0 22px}.legal a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+html[lang=de] [data-only=en],html[lang=en] [data-only=de]{display:none}
+.legaltext{padding-block:clamp(28px,4.4vw,56px) 60px;overflow-wrap:break-word}
+.legaltext h1+.soft{margin-top:10px}.legaltext h2{font-size:25px;margin:36px 0 8px}.legaltext p+p,.legaltext ul,.legaltext ul+p{margin-top:12px}
+.legaltext ul{margin-bottom:0;padding-left:22px;max-width:62ch;display:grid;gap:8px}.legaltext a{text-underline-offset:4px}
+.legaltext dl{max-width:680px;margin-top:26px}.legaltext dd{overflow-wrap:anywhere}

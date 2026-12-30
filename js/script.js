@@ -36,6 +36,8 @@ const DE = {
     logExample: 'Beispiel zeigen',
     logHelpH: 'Du kommst nicht weiter?',
     logHelpP: 'Frag auf unserem Discord. Wir helfen bei jedem Minecraft-Server, nicht nur bei unseren eigenen Plugins.',
+    imprint: 'Impressum',
+    privacy: 'Datenschutz',
     foot: 'Heapdumb. Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden.'
 };
 const STATUS = {
@@ -88,7 +90,7 @@ function mark(project) {
 
 // Die letzten Versionen zum Aufklappen
 const unfolded = new Set(); // bleibt beim Wechsel der Sprache offen
-function history(project) {
+function versionList(project) {
     const box = make('details', '', 'history'), list = make('ul'), key = slug(project);
     box.open = unfolded.has(key);
     box.ontoggle = () => box.open ? unfolded.add(key) : unfolded.delete(key);
@@ -149,7 +151,7 @@ function bigCard(project, tag, label, withFeatures) {
     fact(hasVersion(project) ? 'Version' : 'Status', mark(project));
     project.facts?.forEach(([name, value]) => fact(translate(name), translate(value)));
     card.append(about, facts);
-    if (withFeatures && versionsOf(project).length) card.append(history(project));
+    if (withFeatures && versionsOf(project).length) card.append(versionList(project));
     return card;
 }
 
@@ -189,6 +191,7 @@ function setLang(l) {
 $('lang').onclick = () => {
     const l = lang === 'de' ? 'en' : 'de';
     setLang(l);
+    if (asked) history.replaceState(null, '', location.pathname + location.hash); // sonst gilt nach dem Neuladen wieder die alte Sprache
     try {
         localStorage.setItem('lang', l)
     } catch {
@@ -219,6 +222,9 @@ try {
     if (s === 'de' || s === 'en') first = s
 } catch {
 }
+// Links von der Doku geben die Sprache mit: ?lang=de
+const asked = new URLSearchParams(location.search).get('lang');
+if (asked === 'de' || asked === 'en') first = asked;
 setLang(first);
 
 // Die Karten entstehen erst hier, deshalb jetzt zum Anker springen
