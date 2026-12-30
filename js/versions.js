@@ -5,6 +5,14 @@ const VERSIONS = [
     "name": "Invsee",
     "versions": [
       {
+        "version": "0.2.2",
+        "date": "2026-12-30",
+        "text": {
+          "de": "Eine GPL-3 Lizenz wurde zum Projekt hinzugefügt.",
+          "en": "Added a GPL-3 license to the project."
+        }
+      },
+      {
         "version": "0.2.1",
         "date": "2026-12-29",
         "link": "https://github.com/Heapdumb/Invsee/releases/tag/v0.2.1",
@@ -38,15 +46,6 @@ const VERSIONS = [
         "text": {
           "de": "Ein paar Rechtschreibfehler behoben.",
           "en": "Fixed some typos."
-        }
-      },
-      {
-        "version": "0.2.0-alpha3",
-        "channel": "alpha",
-        "date": "2026-12-28",
-        "text": {
-          "de": "Vertauschte Nachrichten bei falsche Commandausführung behoben.",
-          "en": "Fixed switched usage messages."
         }
       }
     ]
