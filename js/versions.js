@@ -69,6 +69,15 @@ const VERSIONS = [
     "name": "Server-Essentials",
     "versions": [
       {
+        "version": "0.1.1-beta1",
+        "channel": "beta",
+        "date": "2026-12-31",
+        "text": {
+          "de": "Bessere Funktionalität zum /gamemode-Command hinzugefügt. Kleine Bugfixes bei anderen Commands.",
+          "en": "Added better functionality to the /gamemode-Command. Small bugfixes with other commands"
+        }
+      },
+      {
         "version": "0.1.0-alpha3",
         "channel": "alpha",
         "date": "2026-12-31",
