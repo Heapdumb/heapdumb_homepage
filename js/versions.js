@@ -69,6 +69,15 @@ const VERSIONS = [
     "name": "Server-Essentials",
     "versions": [
       {
+        "version": "0.1.1-beta2",
+        "channel": "beta",
+        "date": "2026-12-31",
+        "text": {
+          "de": "Der Fehler, dass Nachricht nicht richtig angezeigt wurden, wurde behoben.",
+          "en": "Fixed the bug that messages were not displayed properly."
+        }
+      },
+      {
         "version": "0.1.1-beta1",
         "channel": "beta",
         "date": "2026-12-31",
