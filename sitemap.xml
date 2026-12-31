@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://heapdumb.de/</loc></url>
-<url><loc>https://heapdumb.de/projects.html</loc></url>
-<url><loc>https://heapdumb.de/logs.html</loc></url>
-<url><loc>https://heapdumb.de/impressum.html</loc></url>
-<url><loc>https://heapdumb.de/datenschutz.html</loc></url>
+<url><loc>https://heapdumb.de/projects</loc></url>
+<url><loc>https://heapdumb.de/logs</loc></url>
+<url><loc>https://heapdumb.de/impressum</loc></url>
+<url><loc>https://heapdumb.de/datenschutz</loc></url>
 </urlset>

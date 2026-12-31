@@ -67,7 +67,7 @@ const PROJECTS = [
             en: 'Paste your server log and see right away what is wrong and how to fix it.',
         },
         links: [
-            {text: {de: 'Log prüfen', en: 'Check a log'}, url: 'logs.html'},
+            {text: {de: 'Log prüfen', en: 'Check a log'}, url: 'logs'},
         ],
     },
 

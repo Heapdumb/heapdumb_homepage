@@ -49,6 +49,18 @@ const STATUS = {
     paused: {de: 'Pausiert', en: 'Paused'}
 };
 
+// ---------- Adressen ohne .html ----------
+// GitHub findet zu /projects von selbst die projects.html. Alte Links mit .html gehen weiter, oben steht dann die kurze Adresse
+if (location.hostname === 'heapdumb.de') {
+    if (location.pathname.endsWith('.html')) history.replaceState(null, '', location.pathname.replace(/(index)?\.html$/, '') + location.search + location.hash);
+} else document.addEventListener('click', event => {
+    // Am PC kann das nicht jede Vorschau, deshalb hängt hier ein Klick das .html wieder an
+    const link = event.target.closest?.('a[href]');
+    if (!link || link.origin !== location.origin || link.protocol !== location.protocol || /\.\w+$/.test(link.pathname)) return;
+    event.preventDefault();
+    location.href = link.pathname.replace(/\/$/, '/index') + '.html' + link.search + link.hash;
+});
+
 let lang = 'en';
 const listeners = [];
 const onLanguage = run => {
@@ -158,7 +170,7 @@ function bigCard(project, tag, label, withFeatures) {
 // Kleine Karte auf der Startseite, führt zur Projektseite
 function smallCard(project) {
     const card = make('a', '', 'mini'), head = make('div');
-    card.href = 'projects.html#' + slug(project);
+    card.href = 'projects#' + slug(project);
     head.append(make('b', translate(project.name)), mark(project));
     card.append(head, make('p', translate(project.text), 'soft'));
     return card;
