@@ -42,6 +42,21 @@ const PROJECTS = [
     },
 
     {
+        name: {de: 'MOTD-Designer', en: 'MOTD designer'},
+        status: 'running',
+        facts: [
+            [{de: 'Preis', en: 'Price'}, {de: 'Kostenlos!', en: 'Free!'}]
+        ],
+        text: {
+            de: 'Gestalte den Text für die Serverliste mit Farben, Verläufen und Icon, und sieh sofort, wie er in Minecraft aussieht.',
+            en: 'Design the text for your server list with colors, gradients and an icon, and see right away how it looks in Minecraft.',
+        },
+        links: [
+            {text: {de: 'MOTD gestalten', en: 'Design a MOTD'}, url: {de: 'https://motd.heapdumb.de/?lang=de', en: 'https://motd.heapdumb.de/?lang=en'}},
+        ],
+    },
+
+    {
         name: {de: 'Log-Prüfer', en: 'Log checker'},
         status: 'running',
         facts: [
