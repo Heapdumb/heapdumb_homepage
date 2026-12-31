@@ -64,5 +64,20 @@ const VERSIONS = [
         }
       }
     ]
+  },
+  {
+    "name": "Server-Essentials",
+    "versions": [
+      {
+        "version": "0.0.1-alpha1",
+        "channel": "alpha",
+        "date": "2026-12-31",
+        "link": "https://github.com/Heapdumb/Server-Essentials/releases/tag/v0.0.1-alpha1",
+        "text": {
+          "de": "Drei neue Commands wurden zu dem Plugin hinzugefügt.",
+          "en": "Three new command got added to the plugin."
+        }
+      }
+    ]
   }
 ];
