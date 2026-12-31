@@ -239,9 +239,34 @@ const asked = new URLSearchParams(location.search).get('lang');
 if (asked === 'de' || asked === 'en') first = asked;
 setLang(first);
 
-// Die Karten entstehen erst hier, deshalb jetzt zum Projekt springen. Danach soll es nicht mehr in der Adresse stehen
-const wanted = location.hash && document.getElementById(location.hash.slice(1));
-if (wanted) {
-    wanted.scrollIntoView();
-    if (wanted.closest('#projects')) history.replaceState(null, '', location.pathname + location.search);
-}
+// Beim Öffnen gleiten die Karten herein, beim Wechsel der Sprache nicht nochmal
+document.documentElement.classList.add('enter');
+setTimeout(() => document.documentElement.classList.remove('enter'), 1000);
+
+// Kommt man über ein Projekt, öffnet sich die Seite oben, scrollt zur Karte und lässt sie kurz aufleuchten.
+// Das # muss vorher aus der Adresse, sonst springt der Browser selbst sofort hin
+const wanted = document.getElementById(location.hash.slice(1));
+if (wanted?.closest('#projects')) {
+    const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, key = wanted.id;
+    history.replaceState(null, '', location.pathname + location.search);
+    const card = () => document.getElementById(key); // immer neu suchen, beim Wechsel der Sprache entsteht eine neue Karte
+    const glow = () => {
+        card().classList.add('found');
+        setTimeout(() => card().classList.remove('found'), 1600);
+    };
+    const scroll = () => {
+        const goal = Math.min(card().getBoundingClientRect().top - 20 + scrollY, document.documentElement.scrollHeight - innerHeight);
+        if (goal - scrollY < 2) return glow(); // liegt schon oben
+        let done = false;
+        const finish = () => { if (!done) glow(); done = true; };
+        addEventListener('scrollend', finish, {once: true});
+        setTimeout(finish, 1500); // für Browser ohne scrollend
+        card().scrollIntoView({behavior: 'smooth'});
+    };
+    const go = () => {
+        if (calm) return card().scrollIntoView();
+        scrollTo(0, 0);
+        setTimeout(scroll, 350);
+    };
+    if (document.readyState === 'complete') go(); else addEventListener('load', go, {once: true});
+} else if (wanted) wanted.scrollIntoView();

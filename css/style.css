@@ -124,3 +124,19 @@ html[lang=de] [data-only=en],html[lang=en] [data-only=de]{display:none}
 .legaltext h1+.soft{margin-top:10px}.legaltext h2{font-size:25px;margin:36px 0 8px}.legaltext p+p,.legaltext ul,.legaltext ul+p{margin-top:12px}
 .legaltext ul{margin-bottom:0;padding-left:22px;max-width:62ch;display:grid;gap:8px}.legaltext a{text-underline-offset:4px}
 .legaltext dl{max-width:680px;margin-top:26px}.legaltext dd{overflow-wrap:anywhere}
+
+/* Animationen. Wer im System weniger Bewegung eingestellt hat, bekommt keine */
+@media(prefers-reduced-motion:no-preference){
+  .enter .hello,.enter .page,.enter .card,.enter .mini,.enter .logform{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+  .enter .card{animation-delay:.08s}.enter .mini{animation-delay:.16s}
+  .enter .mini:nth-child(2){animation-delay:.22s}.enter .mini:nth-child(3){animation-delay:.28s}.enter .mini:nth-child(n+4){animation-delay:.34s}
+  .mini{transition:background-color .2s,transform .25s cubic-bezier(.2,.8,.2,1)}.mini:hover{transform:translateY(-4px)}.mini:active{transform:none}
+  .btn{transition:background-color .15s,transform .15s}.btn:not(.off):active{transform:scale(.97)}
+  .logo img{transition:transform .35s cubic-bezier(.2,.8,.2,1)}.logo:hover img{transform:rotate(-8deg)}
+  .theme svg{transition:transform .35s cubic-bezier(.2,.8,.2,1)}.theme:hover svg{transform:rotate(25deg)}
+  .history[open] ul{animation:rise .3s cubic-bezier(.2,.8,.2,1)}
+  .result:not([hidden]){animation:rise .35s cubic-bezier(.2,.8,.2,1)}
+  .found{animation:found 1.6s ease-out}
+}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes found{0%,100%{box-shadow:0 0 0 0 transparent}25%,60%{box-shadow:0 0 0 3px var(--orange)}}
