@@ -69,6 +69,15 @@ const VERSIONS = [
     "name": "Server-Essentials",
     "versions": [
       {
+        "version": "0.1.0-alpha3",
+        "channel": "alpha",
+        "date": "2026-12-31",
+        "text": {
+          "de": "Grundlegende Features eingebaut.",
+          "en": "Basic features implemented"
+        }
+      },
+      {
         "version": "0.0.1-alpha1",
         "channel": "alpha",
         "date": "2026-12-31",
