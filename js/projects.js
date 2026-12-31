@@ -37,7 +37,7 @@ const PROJECTS = [
         },
         links: [
             {text: 'Download'},
-            {text: 'GitHub', off: true},
+            {text: 'GitHub'},
         ],
     },
 
