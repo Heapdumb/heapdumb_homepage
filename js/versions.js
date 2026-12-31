@@ -72,6 +72,7 @@ const VERSIONS = [
         "version": "0.1.1-beta2",
         "channel": "beta",
         "date": "2026-12-31",
+        "link": "https://github.com/Heapdumb/Server-Essentials/releases/tag/v0.1.1-beta2",
         "text": {
           "de": "Der Fehler, dass Nachricht nicht richtig angezeigt wurden, wurde behoben.",
           "en": "Fixed the bug that messages were not displayed properly."
