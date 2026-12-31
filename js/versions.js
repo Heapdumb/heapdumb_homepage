@@ -69,7 +69,7 @@ const VERSIONS = [
     "name": "Server-Essentials",
     "versions": [
       {
-        "version": "0.1.1",
+        "version": "0.1.1-beta4",
         "channel": "beta",
         "date": "2026-12-31",
         "text": {
