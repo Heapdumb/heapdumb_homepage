@@ -239,5 +239,9 @@ const asked = new URLSearchParams(location.search).get('lang');
 if (asked === 'de' || asked === 'en') first = asked;
 setLang(first);
 
-// Die Karten entstehen erst hier, deshalb jetzt zum Anker springen
-if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+// Die Karten entstehen erst hier, deshalb jetzt zum Projekt springen. Danach soll es nicht mehr in der Adresse stehen
+const wanted = location.hash && document.getElementById(location.hash.slice(1));
+if (wanted) {
+    wanted.scrollIntoView();
+    if (wanted.closest('#projects')) history.replaceState(null, '', location.pathname + location.search);
+}
