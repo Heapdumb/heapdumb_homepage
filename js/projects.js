@@ -24,6 +24,24 @@
 const PROJECTS = [
 
     {
+        name: 'Server-Essentials',
+        status: 'development',
+        version: '',
+        facts: [
+            [{de: 'Für', en: 'For'}, 'Paper: 1.21.11 - 26.4.1'],
+            [{de: 'Sprachen', en: 'Languages'}, {de: 'DE und EN', en: 'DE and EN'}],
+        ],
+        text: {
+            de: 'Die Grundlagen die so gut wie jeder Server braucht!',
+            en: 'The fundamentals almost every server needs!',
+        },
+        links: [
+            {text: 'Download'},
+            {text: 'GitHub', off: true},
+        ],
+    },
+
+    {
         name: 'Invsee',
         status: 'released',
         version: '',
@@ -82,24 +100,6 @@ const PROJECTS = [
         text: {
             de: 'Mache dich für andere Spieler auf dem Server unsichtbar.',
             en: 'Make yourself invisible from other players on the server.',
-        },
-        links: [
-            {text: 'Download'},
-            {text: 'GitHub', off: true},
-        ],
-    },
-
-    {
-        name: 'Server-Essentials',
-        status: 'planned',
-        version: '',
-        facts: [
-            [{de: 'Für', en: 'For'}, 'Paper: 1.21.11 - 26.4.1'],
-            [{de: 'Sprachen', en: 'Languages'}, {de: 'DE und EN', en: 'DE and EN'}],
-        ],
-        text: {
-            de: 'Die Grundlagen die so gut wie jeder Server braucht!',
-            en: 'The fundamentals almost every server needs!',
         },
         links: [
             {text: 'Download'},
