@@ -72,6 +72,7 @@ const VERSIONS = [
         "version": "0.1.1-beta1",
         "channel": "beta",
         "date": "2026-12-31",
+        "link": "https://github.com/Heapdumb/Server-Essentials/releases/tag/v0.1.1-beta1",
         "text": {
           "de": "Bessere Funktionalität zum /gamemode-Command hinzugefügt. Kleine Bugfixes bei anderen Commands.",
           "en": "Added better functionality to the /gamemode-Command. Small bugfixes with other commands"
