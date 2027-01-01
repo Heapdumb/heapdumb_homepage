@@ -69,6 +69,15 @@ const VERSIONS = [
     "name": "Server-Essentials",
     "versions": [
       {
+        "version": "0.2.2-alpha1",
+        "channel": "alpha",
+        "date": "2027-01-01",
+        "text": {
+          "de": "/msg- und /r-Command hinzugefügt.",
+          "en": "/msg- und /r-Command added."
+        }
+      },
+      {
         "version": "0.2.1-alpha1",
         "channel": "alpha",
         "date": "2027-01-01",
@@ -105,16 +114,6 @@ const VERSIONS = [
         "text": {
           "de": "Join- und Quit-Nachrichten verbessert.",
           "en": "Join- and Quit-messages improved."
-        }
-      },
-      {
-        "version": "0.2.0-alpha1",
-        "channel": "alpha",
-        "date": "2027-01-01",
-        "link": "https://github.com/Heapdumb/Server-Essentials/releases/tag/v0.2.0-alpha1",
-        "text": {
-          "de": "Join- und QuitListener hinzugefügt. ListenerRegistry wurde auch hinzugefügt.",
-          "en": "Added Join- and QuitListener. Also added a ListenerRegistry."
         }
       }
     ]
