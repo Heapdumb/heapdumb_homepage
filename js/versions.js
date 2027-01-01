@@ -89,6 +89,7 @@ const VERSIONS = [
         "version": "0.2.0-alpha2",
         "channel": "alpha",
         "date": "2027-01-01",
+        "link": "https://github.com/Heapdumb/Server-Essentials/releases/tag/v0.2.0-alpha2",
         "text": {
           "de": "Join- und Quit-Nachrichten verbessert.",
           "en": "Join- and Quit-messages improved."
