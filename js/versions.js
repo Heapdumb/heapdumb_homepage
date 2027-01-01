@@ -98,6 +98,7 @@ const VERSIONS = [
         "version": "0.2.0-alpha1",
         "channel": "alpha",
         "date": "2027-01-01",
+        "link": "https://github.com/Heapdumb/Server-Essentials/releases/tag/v0.2.0-alpha1",
         "text": {
           "de": "Join- und QuitListener hinzugefügt. ListenerRegistry wurde auch hinzugefügt.",
           "en": "Added Join- and QuitListener. Also added a ListenerRegistry."
