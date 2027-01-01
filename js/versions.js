@@ -71,6 +71,7 @@ const VERSIONS = [
       {
         "version": "0.2.0",
         "date": "2027-01-01",
+        "link": "https://github.com/Heapdumb/Server-Essentials/releases/tag/v0.2.0",
         "text": {
           "de": "Der Logger-Bug wurde behoben.",
           "en": "The Logger-Bug got fixed."
