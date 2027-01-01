@@ -69,6 +69,15 @@ const VERSIONS = [
     "name": "Server-Essentials",
     "versions": [
       {
+        "version": "0.2.0-alpha2",
+        "channel": "alpha",
+        "date": "2027-01-01",
+        "text": {
+          "de": "Join- und Quit-Nachrichten verbessert.",
+          "en": "Join- and Quit-messages improved."
+        }
+      },
+      {
         "version": "0.2.0-alpha1",
         "channel": "alpha",
         "date": "2027-01-01",
@@ -104,16 +113,6 @@ const VERSIONS = [
         "text": {
           "de": "Der Fehler, dass Nachricht nicht richtig angezeigt wurden, wurde behoben.",
           "en": "Fixed the bug that messages were not displayed properly."
-        }
-      },
-      {
-        "version": "0.1.1-beta1",
-        "channel": "beta",
-        "date": "2026-12-31",
-        "link": "https://github.com/Heapdumb/Server-Essentials/releases/tag/v0.1.1-beta1",
-        "text": {
-          "de": "Bessere Funktionalität zum /gamemode-Command hinzugefügt. Kleine Bugfixes bei anderen Commands.",
-          "en": "Added better functionality to the /gamemode-Command. Small bugfixes with other commands"
         }
       }
     ]
