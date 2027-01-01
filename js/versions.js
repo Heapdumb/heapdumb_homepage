@@ -107,6 +107,7 @@ const VERSIONS = [
         "version": "0.1.1-beta4",
         "channel": "beta",
         "date": "2026-12-31",
+        "link": "https://github.com/Heapdumb/Server-Essentials/releases/tag/v0.1.1-beta4",
         "text": {
           "de": "Einige kleine Fehler behoben.",
           "en": "Some small bugfixes."
