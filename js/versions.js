@@ -72,6 +72,7 @@ const VERSIONS = [
         "version": "0.2.1-alpha1",
         "channel": "alpha",
         "date": "2027-01-01",
+        "link": "https://github.com/Heapdumb/Server-Essentials/releases/tag/v0.2.1-alpha1",
         "text": {
           "de": "Wetter-Command hinzugefügt.",
           "en": "Weather-Command added."
