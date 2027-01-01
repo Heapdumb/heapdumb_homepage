@@ -193,6 +193,7 @@ function setLang(l) {
     lang = l;
     document.documentElement.lang = l;
     $('docs').textContent = l === 'de' ? 'Doku' : 'Docs';
+    $('status').href = 'https://status.heapdumb.de/?lang=' + l;
     $('docs').href = 'https://docs.heapdumb.de/' + (l === 'de' ? 'de/' : '');
     const t = l === 'de' ? DE : EN;
     for (const e of keyed) e.textContent = t[e.dataset.k] ?? EN[e.dataset.k];
