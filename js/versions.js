@@ -69,6 +69,15 @@ const VERSIONS = [
     "name": "Server-Essentials",
     "versions": [
       {
+        "version": "0.2.0-alpha1",
+        "channel": "alpha",
+        "date": "2027-01-01",
+        "text": {
+          "de": "Join- und QuitListener hinzugefügt. ListenerRegistry wurde auch hinzugefügt.",
+          "en": "Added Join- and QuitListener. Also added a ListenerRegistry."
+        }
+      },
+      {
         "version": "0.1.1-beta4",
         "channel": "beta",
         "date": "2026-12-31",
@@ -105,16 +114,6 @@ const VERSIONS = [
         "text": {
           "de": "Bessere Funktionalität zum /gamemode-Command hinzugefügt. Kleine Bugfixes bei anderen Commands.",
           "en": "Added better functionality to the /gamemode-Command. Small bugfixes with other commands"
-        }
-      },
-      {
-        "version": "0.1.0-alpha3",
-        "channel": "alpha",
-        "date": "2026-12-31",
-        "link": "https://github.com/Heapdumb/Server-Essentials/releases/tag/v0.1.0-alpha3",
-        "text": {
-          "de": "Grundlegende Features eingebaut.",
-          "en": "Basic features implemented"
         }
       }
     ]
