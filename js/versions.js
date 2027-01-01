@@ -5,6 +5,14 @@ const VERSIONS = [
     "name": "Invsee",
     "versions": [
       {
+        "version": "0.2.3",
+        "date": "2027-01-01",
+        "text": {
+          "de": "Der Logger-Bug wurde behoben.",
+          "en": "The Logger-Bug got fixed"
+        }
+      },
+      {
         "version": "0.2.2",
         "date": "2026-12-30",
         "link": "https://github.com/Heapdumb/Invsee/releases/tag/v0.2.2",
@@ -38,15 +46,6 @@ const VERSIONS = [
         "text": {
           "de": "Alle Tests liefen fehlerfrei.",
           "en": "All tests went without any errors"
-        }
-      },
-      {
-        "version": "0.2.0-beta1",
-        "channel": "beta",
-        "date": "2026-12-29",
-        "text": {
-          "de": "Ein paar Rechtschreibfehler behoben.",
-          "en": "Fixed some typos."
         }
       }
     ]
