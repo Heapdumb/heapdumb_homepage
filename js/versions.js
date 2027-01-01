@@ -69,7 +69,7 @@ const VERSIONS = [
     "name": "Server-Essentials",
     "versions": [
       {
-        "version": "0.2.3",
+        "version": "0.2.0",
         "date": "2027-01-01",
         "text": {
           "de": "Der Logger-Bug wurde behoben.",
