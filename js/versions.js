@@ -69,6 +69,15 @@ const VERSIONS = [
     "name": "Server-Essentials",
     "versions": [
       {
+        "version": "0.2.0-alpha3",
+        "channel": "alpha",
+        "date": "2027-01-01",
+        "text": {
+          "de": "Der Logger-Bug wurde behoben.",
+          "en": "The Logger-Bug got fixed."
+        }
+      },
+      {
         "version": "0.2.0-alpha2",
         "channel": "alpha",
         "date": "2027-01-01",
@@ -103,16 +112,6 @@ const VERSIONS = [
         "text": {
           "de": "Einige Fehler wurden behoben.",
           "en": "Some bugfixes."
-        }
-      },
-      {
-        "version": "0.1.1-beta2",
-        "channel": "beta",
-        "date": "2026-12-31",
-        "link": "https://github.com/Heapdumb/Server-Essentials/releases/tag/v0.1.1-beta2",
-        "text": {
-          "de": "Der Fehler, dass Nachricht nicht richtig angezeigt wurden, wurde behoben.",
-          "en": "Fixed the bug that messages were not displayed properly."
         }
       }
     ]
