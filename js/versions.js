@@ -72,6 +72,7 @@ const VERSIONS = [
         "version": "0.2.2-beta2",
         "channel": "beta",
         "date": "2027-01-02",
+        "link": "https://github.com/Heapdumb/Server-Essentials/releases/tag/v0.2.2-beta2",
         "text": {
           "de": "Der Fehler, dass Nachrichten bei Befehlen wie /food zwei Mal gesendet wurden, wurde behoben.",
           "en": "The bug that messages with commands like /food got sent twice."
